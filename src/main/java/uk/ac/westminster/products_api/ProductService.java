@@ -1,6 +1,7 @@
 package uk.ac.westminster.products_api;
 
 import org.springframework.stereotype.Service;
+import uk.ac.westminster.products_api.repository.ProductRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,40 +9,23 @@ import java.util.Optional;
 
 @Service
 public class ProductService {
-
-    private List<Product> products = new ArrayList<>();
-    private Long nextId = 1L;
-
-    public List<Product> getAllProducts() {
-        return products;
+    // The interface, never the implementation.
+    private final ProductRepository repository;
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
     }
-
-    public Optional<Product> getProductById(Long id) {
-        return products.stream()
-                .filter(p -> p.getId().equals(id))
-                .findFirst();
+    public List<Product> findAll() {
+        return repository.findAll();
     }
-
+    public Product findById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
+    }
     public Product addProduct(Product product) {
-        product.setId(nextId++);
-        products.add(product);
-        return product;
+        return repository.save(product);
     }
-
     public void deleteProduct(Long id) {
-        products.removeIf(p -> p.getId().equals(id));
-    }
-
-    public List<Product> findByName(String name) {
-        return products.stream()
-                .filter(p -> p.getName().contains(name))
-                .toList();
-    }
-    public List<String> getAllSummaries() {
-        List<String> summaries = new ArrayList<>();
-        for (Product p : products) {
-            summaries.add(p.getSummary());
-        }
-        return summaries;
+        findById(id); // throws 404 if it is not there
+        repository.delete(id);
     }
 }

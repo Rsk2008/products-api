@@ -9,8 +9,15 @@ import java.util.List;
 @RequestMapping("/products")
 public class ProductController {
 
-    @Autowired
-    private ProductService productService;
+
+    private final ProductService productService;
+
+    public ProductController(ProductService productService){
+        this.productService=productService;
+
+    //no @Autowired needed: one construtor
+    //so spring uses it automaticcally
+    }
 
     @GetMapping
     public List<Product> getAllProducts() {

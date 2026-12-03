@@ -4,9 +4,10 @@
 
 package uk.ac.westminster.products_api;
 
-public class PhysicalProduct extends Product{
+public class PhysicalProduct extends Product implements Discountable{
     private double weightKg;
     private String dimentions;
+    private double discountedPrice;
 
     public PhysicalProduct(){
 
@@ -16,6 +17,7 @@ public class PhysicalProduct extends Product{
         super(id,name,price);
         this.weightKg=weightKg;
         this.dimentions=dimentions;
+
     }
 
     public double getWeightKg(){
@@ -24,6 +26,23 @@ public class PhysicalProduct extends Product{
 
     public String getDimentions(){
         return getDimentions();
+    }
+
+    @Override
+    public String getSummary(){
+        return "Physical: " + getName()
+                + " Weight :" + weightKg;
+    }
+
+    @Override
+    public void applyDiscount(double rate) {
+        double capped = Math.min(rate, 0.20);
+        this.discountedPrice = getPrice() * (1 - capped);
+    }
+
+    @Override
+    public double getDiscountedPrice() {
+        return 0;
     }
 }
 

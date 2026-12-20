@@ -15,7 +15,7 @@ public abstract class Product {
 
     //Getters
 
-    public long getId(){
+    public Long getId(){
         return id;
     }
 

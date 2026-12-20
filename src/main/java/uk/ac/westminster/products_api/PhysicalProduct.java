@@ -4,32 +4,32 @@
 
 package uk.ac.westminster.products_api;
 
-public class PhysicalProduct extends Product implements Discountable{
+public class PhysicalProduct extends Product implements Discountable {
     private double weightKg;
     private String dimentions;
     private double discountedPrice;
 
-    public PhysicalProduct(){
+    public PhysicalProduct() {
 
     }
 
-    public PhysicalProduct(Long id,String name,double price,double weightKg,String dimentions){
-        super(id,name,price);
-        this.weightKg=weightKg;
-        this.dimentions=dimentions;
+    public PhysicalProduct(Long id, String name, double price, double weightKg, String dimentions) {
+        super(id, name, price);
+        this.weightKg = weightKg;
+        this.dimentions = dimentions;
 
     }
 
-    public double getWeightKg(){
-        return getWeightKg();
+    public double getWeightKg() {
+        return weightKg;
     }
 
-    public String getDimentions(){
-        return getDimentions();
+    public String getDimentions() {
+        return dimentions;
     }
 
     @Override
-    public String getSummary(){
+    public String getSummary() {
         return "Physical: " + getName()
                 + " Weight :" + weightKg;
     }
@@ -42,7 +42,7 @@ public class PhysicalProduct extends Product implements Discountable{
 
     @Override
     public double getDiscountedPrice() {
-        return 0;
+        return discountedPrice;
     }
 }
 
